@@ -1,18 +1,20 @@
-import { memo } from 'react';
-import { useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
-import type { Product } from '../types/product';
+import { memo } from "react";
+import { useNavigate } from "react-router-dom";
+import styled from "styled-components";
+import type { Product } from "../types/product";
 
 const Card = styled.article`
   background: white;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   }
 `;
 
@@ -74,6 +76,6 @@ const ProductCard = memo(({ product }: ProductCardProps) => {
   );
 });
 
-ProductCard.displayName = 'ProductCard';
+ProductCard.displayName = "ProductCard";
 
 export default ProductCard;

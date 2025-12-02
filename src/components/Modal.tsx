@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 const Overlay = styled.div`
   position: fixed;
@@ -6,7 +6,7 @@ const Overlay = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0,0,0,0.5);
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,7 +19,7 @@ const ModalContainer = styled.div`
   border-radius: 8px;
   max-width: 500px;
   width: 90%;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 `;
 
 const ModalTitle = styled.h2`

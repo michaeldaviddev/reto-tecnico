@@ -1,15 +1,15 @@
-import axios from 'axios';
-import type { AxiosInstance, AxiosResponse } from 'axios';
+import axios from "axios";
+import type { AxiosInstance, AxiosResponse } from "axios";
 
 class ApiService {
   private api: AxiosInstance;
 
   constructor() {
     this.api = axios.create({
-      baseURL: '/',
+      baseURL: "/",
       timeout: 10000,
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
   }

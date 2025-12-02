@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
-import styled from 'styled-components';
-import ProductCard from '../components/ProductCard';
-import productService from '../services/productService';
-import type { Product } from '../types/product';
+import { useState, useEffect } from "react";
+import styled from "styled-components";
+import ProductCard from "../components/ProductCard";
+import productService from "../services/productService";
+import type { Product } from "../types/product";
 
 const Container = styled.main`
   max-width: 1200px;
@@ -45,7 +45,7 @@ const Home = () => {
         const data = await productService.getProducts();
         setProducts(data);
       } catch (err) {
-        setError('Error al cargar los productos');
+        setError("Error al cargar los productos");
       } finally {
         setLoading(false);
       }

@@ -1,8 +1,8 @@
-import { useState, useCallback } from 'react';
-import styled from 'styled-components';
-import Modal from '../components/Modal';
-import api from '../services/api';
-import type { ContactForm, ContactFormErrors } from '../types/contact';
+import { useState, useCallback } from "react";
+import styled from "styled-components";
+import Modal from "../components/Modal";
+import api from "../services/api";
+import type { ContactForm, ContactFormErrors } from "../types/contact";
 
 const Container = styled.main`
   max-width: 800px;
@@ -20,7 +20,7 @@ const Form = styled.form`
   background: white;
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 `;
 
 const FormGroup = styled.div`
@@ -102,43 +102,43 @@ const SubmitButton = styled.button`
 `;
 
 const initialFormState: ContactForm = {
-  name: '',
-  email: '',
-  documentType: '',
-  documentNumber: '',
-  subject: '',
-  message: '',
+  name: "",
+  email: "",
+  documentType: "",
+  documentNumber: "",
+  subject: "",
+  message: "",
 };
 
 export const validateForm = (form: ContactForm): ContactFormErrors => {
   const errors: ContactFormErrors = {};
 
   if (!form.name.trim()) {
-    errors.name = 'El nombre es requerido';
+    errors.name = "El nombre es requerido";
   }
 
   if (!form.email.trim()) {
-    errors.email = 'El email es requerido';
+    errors.email = "El email es requerido";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = 'Email no válido';
+    errors.email = "Email no válido";
   }
 
   if (!form.documentType) {
-    errors.documentType = 'Seleccione un tipo de documento';
+    errors.documentType = "Seleccione un tipo de documento";
   }
 
   if (!form.documentNumber.trim()) {
-    errors.documentNumber = 'El número de documento es requerido';
+    errors.documentNumber = "El número de documento es requerido";
   }
 
   if (!form.subject.trim()) {
-    errors.subject = 'El asunto es requerido';
+    errors.subject = "El asunto es requerido";
   }
 
   if (!form.message.trim()) {
-    errors.message = 'El mensaje es requerido';
+    errors.message = "El mensaje es requerido";
   } else if (form.message.trim().length < 10) {
-    errors.message = 'El mensaje debe tener al menos 10 caracteres';
+    errors.message = "El mensaje debe tener al menos 10 caracteres";
   }
 
   return errors;
@@ -150,25 +150,30 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [modalState, setModalState] = useState({
     isOpen: false,
-    title: '',
-    message: '',
+    title: "",
+    message: "",
   });
 
-  const handleChange = useCallback((
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name as keyof ContactFormErrors]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  }, [errors]);
+  const handleChange = useCallback(
+    (
+      e: React.ChangeEvent<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >,
+    ) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: value }));
+      if (errors[name as keyof ContactFormErrors]) {
+        setErrors((prev) => ({ ...prev, [name]: undefined }));
+      }
+    },
+    [errors],
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const validationErrors = validateForm(formData);
-    
+
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
@@ -177,21 +182,23 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      await api.post('https://jsonplaceholder.typicode.com/posts', formData);
-      
+      await api.post("https://jsonplaceholder.typicode.com/posts", formData);
+
       setModalState({
         isOpen: true,
-        title: 'Éxito',
-        message: 'Tu mensaje ha sido enviado correctamente. Nos pondremos en contacto contigo pronto.',
+        title: "Éxito",
+        message:
+          "Tu mensaje ha sido enviado correctamente. Nos pondremos en contacto contigo pronto.",
       });
-      
+
       setFormData(initialFormState);
       setErrors({});
     } catch (err) {
       setModalState({
         isOpen: true,
-        title: 'Error',
-        message: 'Hubo un error al enviar tu mensaje. Por favor, intenta nuevamente.',
+        title: "Error",
+        message:
+          "Hubo un error al enviar tu mensaje. Por favor, intenta nuevamente.",
       });
     } finally {
       setIsSubmitting(false);
@@ -282,7 +289,7 @@ const Contact = () => {
         </FormGroup>
 
         <SubmitButton type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Enviando...' : 'Enviar'}
+          {isSubmitting ? "Enviando..." : "Enviar"}
         </SubmitButton>
       </Form>
 

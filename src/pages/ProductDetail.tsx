@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import styled from 'styled-components';
-import productService from '../services/productService';
-import type { Product } from '../types/product';
+import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import styled from "styled-components";
+import productService from "../services/productService";
+import type { Product } from "../types/product";
 
 const Container = styled.main`
   max-width: 1200px;
@@ -26,7 +26,7 @@ const DetailCard = styled.article`
   background: white;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 `;
 
 const DetailImage = styled.img`
@@ -66,12 +66,12 @@ const ProductDetail = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       if (!id) return;
-      
+
       try {
         const data = await productService.getProductById(id);
         setProduct(data || null);
       } catch (err) {
-        console.error('Error al cargar el producto', err);
+        console.error("Error al cargar el producto", err);
       } finally {
         setLoading(false);
       }
@@ -85,7 +85,7 @@ const ProductDetail = () => {
 
   return (
     <Container>
-      <BackButton onClick={() => navigate('/')}>← Volver</BackButton>
+      <BackButton onClick={() => navigate("/")}>← Volver</BackButton>
       <DetailCard>
         <DetailImage src={product.image} alt={product.title} />
         <DetailContent>
