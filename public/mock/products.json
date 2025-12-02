@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "title": "Cuenta de Ahorros Premium",
+    "description": "Ahorra con los mejores beneficios y tasas preferenciales",
+    "image": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400",
+    "fullDescription": "Nuestra Cuenta de Ahorros Premium te ofrece tasas de interés competitivas, acceso a banca en línea 24/7, y beneficios exclusivos. Sin comisiones de mantenimiento y con la seguridad que necesitas para hacer crecer tu dinero."
+  },
+  {
+    "id": "2",
+    "title": "Tarjeta de Crédito Gold",
+    "description": "Compra ahora y paga después con beneficios exclusivos",
+    "image": "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=400",
+    "fullDescription": "Tarjeta de Crédito Gold con hasta 50 días sin intereses, programa de puntos recompensa, seguros incluidos y atención personalizada. Límite de crédito flexible según tu perfil financiero."
+  },
+  {
+    "id": "3",
+    "title": "Préstamo Personal",
+    "description": "Financia tus proyectos con tasas competitivas",
+    "image": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400",
+    "fullDescription": "Obtén el financiamiento que necesitas con nuestro Préstamo Personal. Tasas desde 12% anual, plazos flexibles hasta 60 meses, respuesta inmediata y desembolso rápido. Ideal para vacaciones, estudios o cualquier proyecto personal."
+  },
+  {
+    "id": "4",
+    "title": "Inversión a Plazo Fijo",
+    "description": "Haz crecer tu dinero de forma segura",
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400",
+    "fullDescription": "Inversión a Plazo Fijo con tasas garantizadas y total seguridad. Elige el plazo que mejor se adapte a tus necesidades: 30, 90, 180 o 360 días. Renovación automática opcional y liquidez al vencimiento."
+  }
+]
