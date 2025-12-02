@@ -59,7 +59,7 @@ const Home = () => {
 
   return (
     <Container>
-      <Title>Nuestros Productos</Title>
+      <Title>Productos</Title>
       <ProductGrid>
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />

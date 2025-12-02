@@ -39,10 +39,10 @@ const Navbar = () => {
   return (
     <Nav>
       <NavContainer>
-        <Logo>Banco Digital</Logo>
+        <Logo>Banco</Logo>
         <NavLinks>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
+          <NavLink to="/">Inicio</NavLink>
+          <NavLink to="/contact">Contacto</NavLink>
         </NavLinks>
       </NavContainer>
     </Nav>
